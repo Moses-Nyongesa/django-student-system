@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+
+<h1>Add Student</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Student</button>
+</form>
+
+<hr>
+
+<h2>Student List</h2>
+
+<ul>
+    {% for student in students %}
+        <li>
+    {{ student.name }} - {{ student.email }} - {{ student.age }}
+    <a href="{% url 'delete_student' student.id %}">Delete</a>
+</li>
+
+    {% empty %}
+        <li>No students yet.</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
+
